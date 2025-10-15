@@ -1,2 +1,145 @@
-# ecommerce-review-analysis
-A project that scrapes product reviews from an e-commerce site and performs sentiment analysis to uncover customer opinions.
+# Web Scraping & E-commerce Data Analysis
+
+![Project Status](https://img.shields.io/badge/status-complete-green)
+![Python Version](https://img.shields.io/badge/python-3.9+-blue.svg)
+![Libraries](https://img.shields.io/badge/libraries-Requests%20%7C%20BeautifulSoup%20%7C%20Pandas-orange)
+![License](https://img.shields.io/badge/license-MIT-lightgrey)
+
+This project showcases a complete data acquisition and analysis pipeline. It involves ethically scraping book data from a live e-commerce website, processing the collected data, and performing an exploratory data analysis to uncover insights about the product catalog.
+
+---
+
+### 📖 Table of Contents
+* [Project Overview](#-project-overview)
+* [Core Competencies Demonstrated](#-core-competencies-demonstrated)
+* [Tech Stack & Libraries](#-tech-stack--libraries)
+* [Getting Started](#-getting-started)
+* [Project Structure](#-project-structure)
+* [Key Findings from the Analysis](#-key-findings-from-the-analysis)
+* [Future Enhancements](#-future-enhancements)
+* [Contact](#-contact)
+
+---
+
+### 🎯 Project Overview
+
+The primary objective of this project was to build a robust web scraper to collect data from the ground up and then apply data analysis techniques to the resulting dataset. The target for this demonstration was [Books to Scrape](http://books.toscrape.com/), a sandbox website designed for scraping practice.
+
+The project workflow is as follows:
+1.  **Web Scraping:** A Python script systematically navigates through all 50 pages of the website, extracting key details for every book: title, price, and star rating.
+2.  **Data Processing:** The scraped data is cleaned in real-time—prices are converted to numeric types and star ratings are mapped from text to integers.
+3.  **Data Storage:** The clean, structured data is saved to a `.csv` file, creating a reusable dataset.
+4.  **Exploratory Data Analysis (EDA):** The final dataset is analyzed in a Jupyter Notebook to visualize distributions and relationships between variables.
+
+---
+
+### 🏆 Core Competencies Demonstrated
+
+*   **Web Scraping:** Proficiency in using `Requests` to handle HTTP requests and `BeautifulSoup` to parse HTML content, navigate the DOM tree, and extract specific data points.
+*   **Automation:** Development of a script that can automatically handle pagination to scrape data from multiple pages.
+*   **Ethical Scraping Practices:** Implementation of delays (`time.sleep`) to avoid overloading the server and adherence to web standards.
+*   **Data Cleaning & Transformation:** Skill in using `Pandas` to clean and structure raw scraped data into an analysis-ready format.
+*   **Exploratory Data Analysis:** Ability to generate and interpret visualizations using `Matplotlib` and `Seaborn` to derive meaningful insights from the data.
+*   **Text Data Visualization:** Application of the `wordcloud` library to perform basic textual analysis on product titles.
+
+---
+
+### 🛠️ Tech Stack & Libraries
+
+*   **Language:** Python
+*   **Web Scraping:**
+    *   `requests`: For making HTTP requests to the website.
+    *   `BeautifulSoup4`: For parsing HTML and extracting data.
+*   **Data Analysis & Manipulation:**
+    *   `Pandas` & `NumPy`: For data structuring and manipulation.
+*   **Data Visualization:**
+    *   `Matplotlib` & `Seaborn`: For creating static plots (histograms, boxplots, etc.).
+    *   `wordcloud`: For generating the word cloud visualization.
+
+---
+
+### 🚀 Getting Started
+
+Follow these instructions to run the project on your local machine.
+
+#### **Prerequisites**
+*   [Git](https://git-scm.com/)
+*   [Python 3.9+](https://www.python.org/downloads/)
+
+#### **Installation & Setup**
+
+1.  **Clone the repository:**
+    ```bash
+    git clone https://github.com/[your-username]/ecommerce-review-analysis.git
+    ```
+
+2.  **Navigate to the project directory:**
+    ```bash
+    cd ecommerce-review-analysis
+    ```
+
+3.  **Create and activate a virtual environment:**
+    *   **Windows:**
+        ```bash
+        python -m venv venv
+        .\venv\Scripts\activate
+        ```
+    *   **macOS / Linux:**
+        ```bash
+        python3 -m venv venv
+        source venv/bin/activate
+        ```
+
+4.  **Install the required dependencies:**
+    ```bash
+    pip install -r requirements.txt
+    ```
+
+#### **Usage**
+
+1.  **Run the web scraper:**
+    This will scrape the website and generate the `scraped_books.csv` file in the `data/` directory.
+    ```bash
+    python src/scraper.py
+    ```
+
+2.  **Explore the Data Analysis:**
+    Once the scraper has finished, open the `notebooks/01-EDA-Scraped-Books.ipynb` file in VS Code or Jupyter Lab to see the full analysis.
+
+---
+
+### 📁 Project Structure
+
+```
+ecommerce-review-analysis/
+│
+├── .gitignore
+├── README.md
+├── requirements.txt
+│
+├── data/
+│   └── scraped_books.csv       # The final, clean dataset generated by the scraper
+│
+├── notebooks/
+│   └── 01-EDA-Scraped-Books.ipynb # The Jupyter Notebook with the full analysis
+│
+└── src/
+    └── scraper.py              # The Python script for web scraping
+```
+
+---
+
+### 📊 Key Findings from the Analysis
+
+*   **No Price-Rating Correlation:** The analysis revealed that there is no significant correlation between a book's price and its user rating. This suggests that price is likely driven by other factors like author, publisher, or genre rather than perceived quality.
+*   **Balanced Rating Distribution:** The catalog features a healthy mix of books across all star ratings (1 through 5), with the median rating being 3 stars.
+*   **Common Title Keywords:** The word cloud visualization of book titles highlighted frequently used words like "Love," "Life," "Secret," and "Girl," pointing to popular themes and genres within the bookstore's collection.
+
+---
+
+### 🌱 Future Enhancements
+
+*   **Scrape More Features:** Enhance the scraper to extract additional data points, such as book category, author, and stock availability, to enable a more multidimensional analysis.
+*   **Database Integration:** Instead of saving to a CSV, modify the scraper to store the results in a SQL database (like SQLite or PostgreSQL) for more robust data management.
+*   **Build an Interactive Dashboard:** Use the generated CSV as a data source for a Streamlit or Tableau dashboard to allow for interactive filtering and exploration of the book catalog.
+
